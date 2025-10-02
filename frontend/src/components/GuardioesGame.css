@@ -1,0 +1,165 @@
+.guardioes-game {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2E8B57 0%, #228B22 50%, #006400 100%);
+  padding: 20px;
+  font-family: 'Georgia', serif;
+}
+
+.game-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.game-container canvas {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.game-container canvas:hover {
+  transform: scale(1.02);
+}
+
+.game-info {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.game-info h2 {
+  text-align: center;
+  color: #2F4F2F;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.game-info h3 {
+  color: #8B4513;
+  font-size: 1.5em;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #228B22;
+  padding-bottom: 5px;
+}
+
+.game-info p {
+  font-size: 1.2em;
+  color: #2F4F2F;
+  text-align: center;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+.controls-info {
+  background: linear-gradient(135deg, #F0FFF0, #E6FFE6);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  border: 2px solid #228B22;
+}
+
+.controls-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.controls-info li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 1.1em;
+  color: #2F4F2F;
+}
+
+.controls-info kbd {
+  background: #8B4513;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-right: 15px;
+  min-width: 40px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.characters-info {
+  background: linear-gradient(135deg, #FFE4B5, #FFEAA7);
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #DAA520;
+}
+
+.characters-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.characters-info li {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  border-left: 4px solid #8B4513;
+  font-size: 1.1em;
+  color: #2F4F2F;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.characters-info li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.characters-info strong {
+  color: #8B4513;
+  font-size: 1.2em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .guardioes-game {
+    padding: 10px;
+  }
+  
+  .game-container {
+    padding: 10px;
+  }
+  
+  .game-info {
+    padding: 20px;
+  }
+  
+  .game-info h2 {
+    font-size: 2em;
+  }
+  
+  .controls-info li,
+  .characters-info li {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-info h2 {
+    font-size: 1.5em;
+  }
+  
+  .game-info h3 {
+    font-size: 1.2em;
+  }
+  
+  .controls-info,
+  .characters-info {
+    padding: 15px;
+  }
+}

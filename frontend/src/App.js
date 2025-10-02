@@ -144,9 +144,9 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Home />} />
+          <Route path="/jogo" element={<GuardioesGame />} />
+          <Route path="/documentacao" element={<Documentacao />} />
         </Routes>
       </BrowserRouter>
     </div>

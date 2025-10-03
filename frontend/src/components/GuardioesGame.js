@@ -461,8 +461,13 @@ const GuardioesGame = () => {
   const handleCanvasClick = (e) => {
     const canvas = canvasRef.current;
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    
+    // Ajustar coordenadas para o redimensionamento do canvas
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
 
     if (gameState === 'menu') {
       // Check start button
@@ -474,6 +479,7 @@ const GuardioesGame = () => {
         gameObjects.current.player.energy = 100;
         gameObjects.current.player.x = 100;
         gameObjects.current.player.y = 300;
+        gameObjects.current.player.character = currentCharacter;
         setScore(0);
         generateCollectibles();
       }
@@ -485,6 +491,9 @@ const GuardioesGame = () => {
         if (x >= charX && x <= charX + 120 && y >= 350 && y <= 510) {
           setCurrentCharacter(key);
           gameObjects.current.player.character = key;
+          
+          // Visual feedback - adicionar partículas
+          addParticles(charX + 60, 420, characters[key].color, 8);
         }
       });
     } else if (gameState === 'gameOver') {

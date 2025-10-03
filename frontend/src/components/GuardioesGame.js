@@ -372,26 +372,70 @@ const GuardioesGame = () => {
       const x = startX + (index * 133);
       const y = 350;
       
-      // Character box
-      ctx.fillStyle = key === currentCharacter ? character.color : '#D3D3D3';
-      ctx.fillRect(x, y, 120, 160);
+      // Character box with border for selected
+      if (key === currentCharacter) {
+        // Selected border
+        ctx.fillStyle = '#FFD700';
+        ctx.fillRect(x - 5, y - 5, 130, 170);
+        ctx.fillStyle = character.color;
+        ctx.fillRect(x, y, 120, 160);
+        
+        // Glow effect for selected
+        ctx.shadowColor = character.color;
+        ctx.shadowBlur = 15;
+        ctx.fillRect(x + 10, y + 10, 100, 140);
+        ctx.shadowBlur = 0;
+      } else {
+        // Unselected
+        ctx.fillStyle = '#D3D3D3';
+        ctx.fillRect(x, y, 120, 160);
+      }
+      
+      // Character sprite placeholder
+      ctx.fillStyle = key === currentCharacter ? '#FFFFFF' : '#999999';
+      ctx.font = 'bold 48px serif';
+      ctx.textAlign = 'center';
+      let emoji = key === 'curupira' ? '🧙‍♂️' : key === 'iara' ? '🧜‍♀️' : '👹';
+      ctx.fillText(emoji, x + 60, y + 80);
       
       // Character name
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = key === currentCharacter ? '#FFFFFF' : '#666666';
       ctx.font = 'bold 16px serif';
       ctx.textAlign = 'center';
       ctx.fillText(character.name, x + 60, y + 140);
+      
+      // Hover instruction for selected
+      if (key === currentCharacter) {
+        ctx.fillStyle = '#FFD700';
+        ctx.font = 'bold 12px serif';
+        ctx.fillText('SELECIONADO', x + 60, y + 155);
+      }
     });
+
+    // Show selected character ability
+    ctx.fillStyle = '#2F4F2F';
+    ctx.font = '18px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Habilidade: ${characters[currentCharacter].abilities.special}`, canvas.width / 2, 530);
+    ctx.font = '14px serif';
+    ctx.fillText(characters[currentCharacter].abilities.description, canvas.width / 2, 550);
 
     // Instructions
     ctx.fillStyle = '#2F4F2F';
-    ctx.font = '20px serif';
+    ctx.font = '16px serif';
     ctx.textAlign = 'center';
-    ctx.fillText('ESPAÇO: Pular | A/D: Mover | Q: Trocar Personagem | E: Habilidade Especial', canvas.width / 2, 550);
+    ctx.fillText('Clique nos personagens para selecionar | ESPAÇO: Pular | A/D: Mover | Q: Trocar | E: Habilidade', canvas.width / 2, 570);
     
-    // Start button
-    ctx.fillStyle = '#228B22';
+    // Start button with hover effect
+    const isStartHovered = false; // Você pode implementar hover detection se quiser
+    ctx.fillStyle = isStartHovered ? '#32CD32' : '#228B22';
     ctx.fillRect(canvas.width / 2 - 100, 600, 200, 50);
+    
+    // Button border
+    ctx.strokeStyle = '#FFD700';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(canvas.width / 2 - 100, 600, 200, 50);
+    
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 24px serif';
     ctx.fillText('INICIAR AVENTURA', canvas.width / 2, 635);
